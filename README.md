@@ -15,6 +15,9 @@ LiteBansNotify интегрируется с плагином LiteBans и авт
   - Снятие варна
 - Полностью настраиваемые сообщения через конфигурацию
 - Поддержка HTML форматирования в Telegram
+- Поддержка SOCKS5 прокси для отправки сообщений в Telegram
+- Автоматическое обновление плагина через команду
+- Автомиграция конфигурации при обновлении
 
 ## Требования
 
@@ -45,6 +48,19 @@ telegram:
   token: TOKEN_BOT_API      # Токен вашего Telegram бота
   id: -1002100000000        # ID чата для отправки уведомлений
   theme: 52                 # ID темы (топика) в чате (опционально)
+```
+
+### SOCKS5 прокси
+
+Если Telegram заблокирован или замедлен в вашем регионе, вы можете использовать SOCKS5 прокси:
+
+```yaml
+proxy:
+  enable: false
+  host: "127.0.0.1"
+  port: 1080
+  username: ""
+  password: ""
 ```
 
 ### Получение необходимых данных
@@ -96,6 +112,7 @@ messages:
 | `/litebansnotify` | Показать список команд | `litebansnotify.admin` |
 | `/litebansnotify reload` | Перезагрузить конфигурацию | `litebansnotify.admin` |
 | `/litebansnotify test` | Отправить тестовое сообщение | `litebansnotify.admin` |
+| `/litebansnotify update` | Скачать и установить обновление | `litebansnotify.admin` |
 
 ## Права
 
