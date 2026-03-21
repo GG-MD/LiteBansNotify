@@ -3,6 +3,7 @@ package ru.ggmd.litebansnotify;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.ggmd.litebansnotify.commands.LiteBansNotifyCommand;
+import ru.ggmd.litebansnotify.config.ConfigMigrator;
 import ru.ggmd.litebansnotify.config.LiteBansNotifyConfig;
 import ru.ggmd.litebansnotify.listeners.LiteBansListener;
 import ru.ggmd.litebansnotify.managers.TelegramManager;
@@ -26,6 +27,7 @@ public final class Main extends JavaPlugin {
         }
 
         saveDefaultConfig();
+        ConfigMigrator.migrate(this);
         loadConfiguration();
         initializeComponents();
         registerListener();
@@ -78,17 +80,17 @@ public final class Main extends JavaPlugin {
 
     public void checkForUpdates() {
         Utils.checkUpdates(this, version -> {
-            getLogger().info("§6========================================");
+            getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §6========================================");
             if (getDescription().getVersion().equals(version)) {
-                getLogger().info("§aВы используете последнюю версию плагина!");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §aВы используете последнюю версию плагина!");
             } else {
-                getLogger().info("§aВы используете устаревшую версию плагина!");
-                getLogger().info("§aВы можете скачать новую версию здесь:");
-                getLogger().info("§bhttps://github.com/GG-MD/LiteBansNotify/releases/");
-                getLogger().info("");
-                getLogger().info("§aИли обновите плагин при помощи §b/litebansnotify update");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §aВы используете устаревшую версию плагина!");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §aВы можете скачать новую версию здесь:");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §bhttps://github.com/GG-MD/LiteBansNotify/releases/");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] ");
+                getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §aИли обновите плагин при помощи §b/litebansnotify update");
             }
-            getLogger().info("§6========================================");
+            getServer().getConsoleSender().sendMessage("§8[§6LiteBansNotify§8] §6========================================");
         });
     }
 }
