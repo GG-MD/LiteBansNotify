@@ -1,3 +1,6 @@
+# НЕ ИЗМЕНЯЙТЕ ЭТО ЗНАЧЕНИЕ! ИСПОЛЬЗУЕТСЯ ДЛЯ АВТОМАТИЧЕСКОГО ОБНОВЛЕНИЯ КОНФИГУРАЦИИ.
+config-version: 1
+
 patternTime: dd.MM.yy HH:mm
 
 telegram:
@@ -5,6 +8,13 @@ telegram:
   token: TOKEN_BOT_API
   id: -1002100000000
   theme: 52
+
+proxy:
+  enable: false
+  host: "127.0.0.1"
+  port: 1080
+  username: ""
+  password: ""
 
 messages:
   nonePlayer: ❓ Неизвестно

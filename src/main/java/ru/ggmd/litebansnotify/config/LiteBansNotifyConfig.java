@@ -2,6 +2,7 @@ package ru.ggmd.litebansnotify.config;
 
 import lombok.Getter;
 import org.bukkit.configuration.ConfigurationSection;
+import org.jetbrains.annotations.NotNull;
 import ru.ggmd.litebansnotify.Main;
 
 import java.util.Collections;
@@ -11,6 +12,7 @@ import java.util.List;
 public class LiteBansNotifyConfig {
 
     private final Main plugin;
+
     private final String patternTime;
     private final boolean telegramEnabled;
     private final String telegramToken;
@@ -26,7 +28,13 @@ public class LiteBansNotifyConfig {
     private final List<String> unmuteMessage;
     private final List<String> unwarnMessage;
 
-    public LiteBansNotifyConfig(Main plugin) {
+    private final boolean proxyEnabled;
+    private final String proxyHost;
+    private final int proxyPort;
+    private final String proxyUsername;
+    private final String proxyPassword;
+
+    public LiteBansNotifyConfig(@NotNull Main plugin) {
         this.plugin = plugin;
 
         this.patternTime = plugin.getConfig().getString("patternTime", "dd-MM-yy HH:mm");
@@ -66,6 +74,21 @@ public class LiteBansNotifyConfig {
             this.unmuteMessage = Collections.emptyList();
             this.unwarnMessage = Collections.emptyList();
         }
+
+        ConfigurationSection proxySection = plugin.getConfig().getConfigurationSection("proxy");
+        if (proxySection != null) {
+            this.proxyEnabled = proxySection.getBoolean("enable", false);
+            this.proxyHost = proxySection.getString("host", "127.0.0.1");
+            this.proxyPort = proxySection.getInt("port", 1080);
+            this.proxyUsername = proxySection.getString("username", "");
+            this.proxyPassword = proxySection.getString("password", "");
+        } else {
+            this.proxyEnabled = false;
+            this.proxyHost = "127.0.0.1";
+            this.proxyPort = 1080;
+            this.proxyUsername = "";
+            this.proxyPassword = "";
+        }
     }
 
     public boolean isTelegramConfigured() {
@@ -73,5 +96,9 @@ public class LiteBansNotifyConfig {
                !telegramToken.isEmpty() &&
                !telegramToken.equals("TOKEN_BOT_API") &&
                !telegramChatId.isEmpty();
+    }
+
+    public boolean isProxyConfigured() {
+        return proxyEnabled && !proxyHost.isEmpty();
     }
 }
