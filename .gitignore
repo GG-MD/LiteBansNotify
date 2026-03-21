@@ -92,8 +92,11 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 
-# Cursor
+# AI
 .cursor/
+.vscode/
+CLAUDE.md
+
 
 # Windows shortcuts
 *.lnk
@@ -114,4 +117,3 @@ buildNumber.properties
 
 # Common working directory
 run/
-dependency-reduced-pom.xml
