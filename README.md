@@ -22,7 +22,7 @@ LiteBansNotify интегрируется с плагином LiteBans и авт
 
 ## Требования
 
-- Spigot/Paper 1.16+ или Folia
+- Spigot/Paper 1.16.5+ или Folia
 - Java 17+
 - [LiteBans](https://www.spigotmc.org/resources/3715/) плагин
 - Telegram бот (получить токен у [@BotFather](https://t.me/botfather))

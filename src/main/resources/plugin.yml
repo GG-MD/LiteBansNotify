@@ -6,6 +6,9 @@ folia-supported: true
 
 depend: [LiteBans]
 
+libraries:
+  - com.squareup.okhttp3:okhttp:${okhttp.version}
+
 commands:
   litebansnotify:
     permission: litebansnotify.admin
