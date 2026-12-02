@@ -88,7 +88,7 @@ public class LiteBansNotifyCommand implements CommandExecutor, TabCompleter {
     private void handleUpdate(@NotNull CommandSender sender) {
         sender.sendMessage(ChatColor.YELLOW + "Начинаем загрузку обновления...");
 
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        plugin.getTaskScheduler().runAsync(() -> {
             try {
                 String latestVersion = getLatestVersion();
                 if (latestVersion == null) {

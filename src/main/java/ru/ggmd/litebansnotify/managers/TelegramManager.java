@@ -5,7 +5,6 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import ru.ggmd.litebansnotify.Main;
 import ru.ggmd.litebansnotify.config.LiteBansNotifyConfig;
@@ -48,16 +47,13 @@ public class TelegramManager {
             return;
         }
 
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                try {
-                    sendTextMessage(message);
-                } catch (Exception e) {
-                    plugin.getLogger().severe("Ошибка при отправке сообщения в Telegram: " + e.getMessage());
-                }
+        plugin.getTaskScheduler().runAsync(() -> {
+            try {
+                sendTextMessage(message);
+            } catch (Exception e) {
+                plugin.getLogger().severe("Ошибка при отправке сообщения в Telegram: " + e.getMessage());
             }
-        }.runTaskAsynchronously(plugin);
+        });
     }
 
     private void sendTextMessage(@NotNull String text) throws IOException {

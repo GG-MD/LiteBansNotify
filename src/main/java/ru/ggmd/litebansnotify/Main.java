@@ -7,12 +7,14 @@ import ru.ggmd.litebansnotify.config.ConfigMigrator;
 import ru.ggmd.litebansnotify.config.LiteBansNotifyConfig;
 import ru.ggmd.litebansnotify.listeners.LiteBansListener;
 import ru.ggmd.litebansnotify.managers.TelegramManager;
+import ru.ggmd.litebansnotify.scheduler.TaskScheduler;
 import ru.ggmd.litebansnotify.utils.MessageFormatter;
 import ru.ggmd.litebansnotify.utils.Utils;
 
 @Getter
 public final class Main extends JavaPlugin {
 
+    private TaskScheduler taskScheduler;
     private LiteBansNotifyConfig pluginConfig;
     private MessageFormatter messageFormatter;
     private TelegramManager telegramManager;
@@ -26,6 +28,7 @@ public final class Main extends JavaPlugin {
             return;
         }
 
+        taskScheduler = TaskScheduler.create(this);
         saveDefaultConfig();
         ConfigMigrator.migrate(this);
         loadConfiguration();

@@ -18,11 +18,12 @@ LiteBansNotify интегрируется с плагином LiteBans и авт
 - Поддержка SOCKS5 прокси для отправки сообщений в Telegram
 - Автоматическое обновление плагина через команду
 - Автомиграция конфигурации при обновлении
+- Поддержка Folia
 
 ## Требования
 
-- Minecraft 1.16+
-- Java 8+
+- Spigot/Paper 1.16+ или Folia
+- Java 17+
 - [LiteBans](https://www.spigotmc.org/resources/3715/) плагин
 - Telegram бот (получить токен у [@BotFather](https://t.me/botfather))
 
